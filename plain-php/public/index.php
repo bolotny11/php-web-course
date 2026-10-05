@@ -2,27 +2,31 @@
 
 declare(strict_types=1);
 
+use App\Config\Env;
+use App\Controller\CustomerController;
+use App\Controller\OrderController;
 use App\Controller\QuoteController;
 use App\Http\Request;
 use App\Http\Response;
+use App\Repository\RepositoryFactory;
 use App\Service\QuoteCalculator;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+Env::load(__DIR__ . '/../.env');
+
 $request = Request::fromGlobals();
+$method = $request->getMethod();
+$path = $request->getPath();
+
+$customerIdMatches = [];
+$isCustomerIdRoute = preg_match('#^/customers/(\d+)$#', $path, $customerIdMatches) === 1;
 
 try {
     $response = match (true) {
-        $request->getMethod() !== 'GET' => Response::html(
-            '<h1>405 Method Not Allowed</h1>',
-            405
-        ),
+        $method === 'GET' && $path === '/' => Response::html(renderHomePage()),
 
-        $request->getPath() === '/' => Response::html(
-            renderHomePage()
-        ),
-
-        $request->getPath() === '/health' => Response::json([
+        $method === 'GET' && $path === '/health' => Response::json([
             'status' => 'ok',
             'php' => PHP_VERSION,
             'time' => (new DateTimeImmutable())->format(
@@ -30,15 +34,30 @@ try {
             ),
         ]),
 
-        $request->getPath() === '/about' => Response::html(
-            renderAboutPage()
-        ),
+        $method === 'GET' && $path === '/about' => Response::html(renderAboutPage()),
 
-        $request->getPath() === '/quote' => (
-            new QuoteController(
-                new QuoteCalculator()
-            )
+        $method === 'GET' && $path === '/quote' => (
+            new QuoteController(new QuoteCalculator())
         )->calculate($request),
+
+        $method === 'GET' && $path === '/customers' => (
+            new CustomerController(RepositoryFactory::customerRepository())
+        )->index(),
+
+        $method === 'GET' && $isCustomerIdRoute => (
+            new CustomerController(RepositoryFactory::customerRepository())
+        )->show((int) $customerIdMatches[1]),
+
+        $method === 'POST' && $path === '/customers' => (
+            new CustomerController(RepositoryFactory::customerRepository())
+        )->store(json_decode(file_get_contents('php://input') ?: '[]', true) ?? []),
+
+        $method === 'POST' && $path === '/orders' => (
+            new OrderController(RepositoryFactory::orderRepository())
+        )->store(json_decode(file_get_contents('php://input') ?: '[]', true) ?? []),
+
+        in_array($path, ['/', '/health', '/about', '/quote', '/customers', '/orders'], true)
+            || $isCustomerIdRoute => Response::html('<h1>405 Method Not Allowed</h1>', 405),
 
         default => Response::html(
             '<h1>404 Not Found</h1><p>Страница не найдена.</p>',
@@ -79,6 +98,7 @@ function renderHomePage(): string
                 Example quote
             </a>
         </li>
+        <li><a href="/customers">Customers</a></li>
     </ul>
 </body>
 </html>
