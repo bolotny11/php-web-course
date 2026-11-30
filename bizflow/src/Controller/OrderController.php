@@ -6,36 +6,46 @@ namespace App\Controller;
 
 use App\Domain\OrderStatus;
 use App\Http\ApiResponse;
+use App\Service\CustomerService;
 use App\Service\OrderService;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class OrderController
+final class OrderController extends AbstractController
 {
-    public function __construct(private readonly OrderService $orders)
-    {
+    public function __construct(
+        private readonly OrderService $orders,
+        private readonly CustomerService $customers,
+    ) {
     }
 
     #[Route('/orders', name: 'order_list', methods: ['GET'])]
-    public function list(Request $request): JsonResponse
+    public function list(Request $request): Response
     {
+        $raw = (string) $request->query->get('status', '');
         $status = null;
+        $error = null;
+        $httpStatus = Response::HTTP_OK;
 
-        if ($request->query->has('status')) {
-            $status = OrderStatus::tryFrom((string) $request->query->get('status'));
+        if ($raw !== '') {
+            $status = OrderStatus::tryFrom($raw);
 
             if ($status === null) {
-                return ApiResponse::json([
-                    'error' => 'Неизвестный статус заказа',
-                    'allowed' => OrderStatus::values(),
-                ], 400);
+                $error = 'Неизвестный этап заказа. Выберите этап из списка.';
+                $httpStatus = Response::HTTP_BAD_REQUEST;
             }
         }
 
-        $items = $this->orders->findAll($status);
-
-        return ApiResponse::json(['total' => count($items), 'items' => $items]);
+        return $this->render('order/index.html.twig', [
+            'orders' => $error === null ? $this->orders->findAll($status) : [],
+            'customers' => $this->customers->namesById(),
+            'statuses' => OrderStatus::cases(),
+            'current' => $status?->value ?? '',
+            'error' => $error,
+        ], new Response(status: $httpStatus));
     }
 
     #[Route(

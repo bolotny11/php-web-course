@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Http\ApiResponse;
+use App\Domain\OrderStatus;
 use App\Service\DashboardService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -20,29 +19,17 @@ final class HomeController extends AbstractController
     #[Route('/', name: 'home', methods: ['GET'])]
     public function index(): Response
     {
-        return $this->render('page.html.twig', [
-            'title' => 'Главная',
-            'heading' => 'Нить: заказы и производство',
-            'paragraphs' => [
-                'Система управления заказами и производством бренда кастомной одежды «Нить».',
-                'Здесь будет личный кабинет клиента: заказы, этапы пошива и история изменений.',
-            ],
-            'links' => [
-                ['href' => $this->generateUrl('dashboard'), 'label' => 'Сводка (dashboard)'],
-                ['href' => $this->generateUrl('customer_list'), 'label' => 'Клиенты'],
-                ['href' => $this->generateUrl('order_list'), 'label' => 'Заказы'],
-                ['href' => $this->generateUrl('about'), 'label' => 'О бренде'],
-                ['href' => $this->generateUrl('contacts'), 'label' => 'Контакты'],
-                ['href' => $this->generateUrl('health'), 'label' => 'Health check'],
-                ['href' => $this->generateUrl('request_info'), 'label' => 'Информация о запросе'],
-            ],
+        return $this->render('home/index.html.twig', [
+            'stages' => OrderStatus::cases(),
         ]);
     }
 
     #[Route('/dashboard', name: 'dashboard', methods: ['GET'])]
-    public function dashboard(): JsonResponse
+    public function dashboard(): Response
     {
-        return ApiResponse::json($this->dashboard->summary());
+        return $this->render('dashboard/index.html.twig', [
+            'summary' => $this->dashboard->summary(),
+        ]);
     }
 
     // Маршрут /about описан в config/routes.yaml

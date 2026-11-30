@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\AppWebTestCase;
 
-final class RoutesTest extends WebTestCase
+final class RoutesTest extends AppWebTestCase
 {
     public function testHomePage(): void
     {
@@ -29,16 +29,13 @@ final class RoutesTest extends WebTestCase
         $this->assertSame('ok', $data['status']);
     }
 
-    public function testExistingCustomer(): void
+    public function testExistingCustomerPage(): void
     {
         $client = static::createClient();
         $client->request('GET', '/customers/1');
 
         $this->assertResponseIsSuccessful();
-
-        $data = $this->decode($client->getResponse()->getContent());
-        $this->assertSame(1, $data['id']);
-        $this->assertSame('Анна Смирнова', $data['name']);
+        $this->assertSelectorTextContains('h1', 'Анна Смирнова');
     }
 
     public function testMissingCustomerReturns404(): void
@@ -85,6 +82,24 @@ final class RoutesTest extends WebTestCase
         $this->assertSame('GET', $data['method']);
         $this->assertSame('/request-info', $data['path']);
         $this->assertSame(['x' => '1'], $data['query']);
+    }
+
+    public function testDashboardPage(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/dashboard');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', 'Панель управления');
+    }
+
+    public function testProductsPage(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/products');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(8, $crawler->filter('article.product'));
     }
 
     /**

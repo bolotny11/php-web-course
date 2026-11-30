@@ -1,0 +1,43 @@
+{{ form_start(form, {attr: {class: 'form-grid', novalidate: 'novalidate'}}) }}
+    {% if form.vars.errors|length %}
+        <div class="field field--wide">
+            {{ form_errors(form) }}
+        </div>
+    {% endif %}
+
+    <div class="field">
+        {{ form_label(form.name) }}
+        {{ form_widget(form.name) }}
+        {{ form_errors(form.name) }}
+    </div>
+
+    <div class="field">
+        {{ form_label(form.email) }}
+        {{ form_widget(form.email) }}
+        {{ form_errors(form.email) }}
+    </div>
+
+    <div class="field">
+        {{ form_label(form.phone) }}
+        {{ form_widget(form.phone) }}
+        {{ form_errors(form.phone) }}
+    </div>
+
+    <div class="field">
+        {{ form_label(form.company) }}
+        {{ form_widget(form.company) }}
+        {{ form_errors(form.company) }}
+    </div>
+
+    <div class="field field--wide">
+        {{ form_label(form.comment) }}
+        {{ form_widget(form.comment) }}
+        <span class="field__hint">Не более {{ comment_max }} символов.</span>
+        {{ form_errors(form.comment) }}
+    </div>
+
+    <div class="actions">
+        <button type="submit">{{ submit_label }}</button>
+        <a class="button button--ghost" href="{{ cancel_url }}">Отмена</a>
+    </div>
+{{ form_end(form) }}

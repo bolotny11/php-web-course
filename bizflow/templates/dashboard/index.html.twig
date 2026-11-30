@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Панель управления | Нить{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <div>
+            <h1>Панель управления</h1>
+            <p>Этапов производства: {{ summary.stages|length }}</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        <article class="card">
+            <p class="stat__label">Клиенты</p>
+            <p class="stat__value">{{ summary.customers_total }}</p>
+        </article>
+
+        <article class="card">
+            <p class="stat__label">Заказы</p>
+            <p class="stat__value">{{ summary.orders_total }}</p>
+        </article>
+
+        <article class="card">
+            <p class="stat__label">Сумма заказов</p>
+            <p class="stat__value">{{ (summary.revenue_cents / 100)|number_format(0, ',', ' ') }} ₽</p>
+        </article>
+    </div>
+
+    <section class="card">
+        <h2>Заказы по этапам</h2>
+        <ul class="bars">
+            {% for stage in summary.stages %}
+                <li class="bars__row">
+                    <span class="bars__label">{{ stage.label }}</span>
+                    <span class="bars__track" aria-hidden="true">
+                        <span class="bars__fill" style="width: {{ stage.percent }}%"></span>
+                    </span>
+                    <span class="bars__count">{{ stage.count }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

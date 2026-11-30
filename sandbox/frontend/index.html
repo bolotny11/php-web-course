@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BizFlow - моя первая страница</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <p><strong>BizFlow</strong></p>
+
+            <nav aria-label="Навигация по странице">
+                <ul class="menu">
+                    <li><a href="#quote">Расчет стоимости</a></li>
+                    <li><a href="#customers">Клиенты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="quote" class="card">
+            <h1>Расчет стоимости заказа</h1>
+
+            <p>
+                Введите количество, цену за единицу и скидку.
+                В этом учебном примере цена передается в копейках.
+            </p>
+
+            <form
+                id="quote-form"
+                class="form-grid"
+                action="/index.html"
+                method="get"
+            >
+                <div class="field">
+                    <label for="qty">Количество</label>
+                    <input
+                        id="qty"
+                        name="qty"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value="10"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="price">Цена за единицу, коп.</label>
+                    <input
+                        id="price"
+                        name="price"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value="1250"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="discount">Скидка, %</label>
+                    <input
+                        id="discount"
+                        name="discount"
+                        type="number"
+                        min="0"
+                        max="50"
+                        step="1"
+                        value="7"
+                        required
+                    >
+                </div>
+
+                <div class="actions">
+                    <button type="submit">Отправить параметры</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="customers" class="card">
+            <h2>Учебные клиенты</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <caption>Демонстрационные данные, не связанные с БД</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Имя</th>
+                            <th scope="col">Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Анна Смирнова</td>
+                            <td>anna@example.test</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Иван Петров</td>
+                            <td>ivan@example.test</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Мария Соколова</td>
+                            <td>maria@example.test</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <p>Учебный проект BizFlow</p>
+    </footer>
+</body>
+</html>

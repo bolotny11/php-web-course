@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Заказы | Нить{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <div>
+            <h1>Заказы</h1>
+            <p>Этап производства каждого заказа.</p>
+        </div>
+    </div>
+
+    <section class="card">
+        <form class="filter" method="get" action="{{ path('order_list') }}">
+            <div class="field">
+                <label for="status">Этап</label>
+                <select id="status" name="status">
+                    <option value="">Все этапы</option>
+                    {% for status in statuses %}
+                        <option value="{{ status.value }}"{% if status.value == current %} selected{% endif %}>{{ status.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit">Показать</button>
+        </form>
+
+        {% if error %}
+            <p class="form-error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <div class="table-scroll">
+            <table>
+                <caption>Найдено заказов: {{ orders|length }}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">№</th>
+                        <th scope="col">Изделие</th>
+                        <th scope="col">Клиент</th>
+                        <th scope="col" class="num">Кол-во</th>
+                        <th scope="col">Этап</th>
+                        <th scope="col" class="num">Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>{{ order.id }}</td>
+                            <td>{{ order.title }}</td>
+                            <td>{{ customers[order.customer_id]|default('—') }}</td>
+                            <td class="num">{{ order.quantity }}</td>
+                            <td>
+                                <span class="badge badge--{{ order.status }}">{{ order.status_label }}</span>
+                            </td>
+                            <td class="num">{{ (order.total_cents / 100)|number_format(0, ',', ' ') }} ₽</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="muted">Заказов нет.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

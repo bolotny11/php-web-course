@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Товары | Нить{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <div>
+            <h1>Товары</h1>
+            <p>Изделия, которые мы шьём на заказ.</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        {% for product in products %}
+            <article class="card product">
+                <div class="product__swatch" aria-hidden="true">{{ product.title|slice(0, 1)|upper }}</div>
+                <h2>{{ product.title }}</h2>
+                <p class="muted">{{ product.description }}</p>
+                <p class="product__meta">
+                    <span class="product__price">{{ (product.price_cents / 100)|number_format(0, ',', ' ') }} ₽</span>
+                    <span class="muted">срок: {{ product.lead_days }} дн.</span>
+                </p>
+            </article>
+        {% else %}
+            <p class="muted">Пока нет товаров.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
