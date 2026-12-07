@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ customer.name }} | Нить{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <div>
+            <h1>{{ customer.name }}</h1>
+            <p>Клиент № {{ customer.id }}</p>
+        </div>
+        <a class="button button--ghost" href="{{ path('customer_edit', {id: customer.id}) }}">Изменить</a>
+    </div>
+
+    <section class="card">
+        <dl class="details">
+            <dt>Email</dt>
+            <dd>{{ customer.email }}</dd>
+
+            <dt>Телефон</dt>
+            <dd>{{ customer.phone|default('—') }}</dd>
+
+            <dt>Компания</dt>
+            <dd>{{ customer.company|default('—') }}</dd>
+
+            <dt>Комментарий</dt>
+            <dd>{{ customer.comment|default('—')|nl2br }}</dd>
+        </dl>
+    </section>
+
+    <p><a href="{{ path('customer_list') }}">← К списку клиентов</a></p>
+{% endblock %}

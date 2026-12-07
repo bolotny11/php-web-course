@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} | Нить{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <h1>{{ heading }}</h1>
+    </div>
+
+    <section class="card">
+        {% for paragraph in paragraphs %}
+            <p>{{ paragraph }}</p>
+        {% endfor %}
+    </section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новый клиент | Нить{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <div>
+            <h1>Новый клиент</h1>
+            <p>Поля со звёздочкой обязательны.</p>
+        </div>
+    </div>
+
+    <section class="card">
+        {% include 'customer/_form.html.twig' with {submit_label: 'Создать', cancel_url: path('customer_list')} %}
+    </section>
+{% endblock %}

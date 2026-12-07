@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Главная | Нить{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <p class="hero__eyebrow">Кастомная одежда</p>
+        <h1>Нить: заказы и производство</h1>
+        <p class="hero__lead">
+            Каждый заказ проходит путь от принятия до отправки клиенту.
+            Здесь виден каждый этап.
+        </p>
+        <p class="hero__actions">
+            <a class="button" href="{{ path('order_list') }}">Заказы</a>
+            <a class="button button--ghost" href="{{ path('dashboard') }}">Панель управления</a>
+        </p>
+    </section>
+
+    <section class="card" aria-labelledby="stages-title">
+        <h2 id="stages-title">Путь заказа</h2>
+        <ol class="stages">
+            {% for stage in stages %}
+                <li class="stages__item">
+                    <span class="stages__num">{{ loop.index }}</span>
+                    {{ stage.label }}
+                </li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    <div class="grid">
+        <article class="card">
+            <h2>Клиенты</h2>
+            <p class="muted">Контакты и данные заказчиков.</p>
+            <p><a class="button button--ghost" href="{{ path('customer_list') }}">Открыть</a></p>
+        </article>
+
+        <article class="card">
+            <h2>Заказы</h2>
+            <p class="muted">Все заказы и этап производства.</p>
+            <p><a class="button button--ghost" href="{{ path('order_list') }}">Открыть</a></p>
+        </article>
+
+        <article class="card">
+            <h2>Товары</h2>
+            <p class="muted">Изделия, которые мы шьём.</p>
+            <p><a class="button button--ghost" href="{{ path('product_list') }}">Открыть</a></p>
+        </article>
+    </div>
+
+    <p class="muted">
+        Служебное:
+        <a href="{{ path('health') }}">health</a>,
+        <a href="{{ path('request_info') }}">request-info</a>
+    </p>
+{% endblock %}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Нить{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23111%22/><text x=%2232%22 y=%2246%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22Georgia,serif%22>Н</text></svg>">
+
+    {% block stylesheets %}
+        <link rel="stylesheet" href="/css/frontend-basics.css">
+        <link rel="stylesheet" href="/css/nit-theme.css">
+    {% endblock %}
+
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
+</head>
+<body>
+    {% set current_route = app.request.attributes.get('_route') %}
+    {% set menu = [
+        {route: 'home', label: 'Главная', routes: ['home']},
+        {route: 'customer_list', label: 'Клиенты', routes: ['customer_list', 'customer_show', 'customer_new', 'customer_edit']},
+        {route: 'order_list', label: 'Заказы', routes: ['order_list']},
+        {route: 'product_list', label: 'Товары', routes: ['product_list']},
+        {route: 'dashboard', label: 'Панель управления', routes: ['dashboard']}
+    ] %}
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="{{ path('home') }}">
+                <span class="brand__name">Нить</span>
+                <span class="brand__tag">заказы и производство</span>
+            </a>
+
+            <nav aria-label="Основная навигация">
+                <ul class="menu">
+                    {% for item in menu %}
+                        <li>
+                            <a href="{{ path(item.route) }}"{% if current_route in item.routes %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="flash flash--{{ type }}" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="site-footer container">
+        <p>«Нить» — заказы и производство кастомной одежды.</p>
+    </footer>
+</body>
+</html>

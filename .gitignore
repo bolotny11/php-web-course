@@ -1,5 +1,5 @@
 vendor/
-/plain-php/.env
+**/plain-php/.env
 .env.local
 .DS_Store
 .phpunit.result.cache
